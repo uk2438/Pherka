@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
 {
     float h, v;
     bool hDown, vDown, hUp, vUp;
-    float moveSpeed = 5f;
+    float moveSpeed = 6f;
     Rigidbody2D rb;
     bool isHorizontalMove = false;
     bool isGrabbing = false;
@@ -289,6 +289,7 @@ public class PlayerController : MonoBehaviour
         if (isAutoMoving) return;
         // 이동 방향 설정 및 이동 구현
         Vector2 moveDir;
+
         if (isHorizontalMove)
         {
             moveDir = new Vector2(h, 0);
@@ -297,7 +298,14 @@ public class PlayerController : MonoBehaviour
         {
             moveDir = new Vector2(0, v);
         }
+
+        if(Input.GetKey(KeyCode.Z))
+        {
+            rb.velocity = moveDir * moveSpeed * 2;
+        }
+        else{
         rb.velocity = moveDir * moveSpeed;
+        }
 
         //raycast debug
         // Debug.DrawRay(rb.position, vecDir * 0.7f, Color.green);

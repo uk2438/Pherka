@@ -7,7 +7,7 @@ using UnityEngine;
 public sealed class PlayerFootstep : MonoBehaviour
 {
     [SerializeField] private AudioSource footstepSource;
-    [SerializeField, Min(0.01f)] private float stepDistance = 0.8f;
+    [SerializeField, Min(0.01f)] private float stepDistance = 1.2f;
     [SerializeField, Min(0.1f)] private float teleportDistance = 2f;
 
     private Vector2 previousPosition;

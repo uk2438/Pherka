@@ -127,10 +127,10 @@ public class ComputerPuzzle : MonoBehaviour
         foreach (Sprite sprite in spriteSequence)
         {
             spriteRenderer.sprite = sprite;
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.7f);
 
             spriteRenderer.sprite = originalComputer;
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(0.3f);
         }
 
         isShowing = false;

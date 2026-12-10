@@ -7,9 +7,8 @@ public class PlayerFollower : MonoBehaviour
     [SerializeField] private Transform player;
 
     [Header("이동 설정")]
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float followDistance = 0.7f;
-    [SerializeField] private float recordSpacing = 0.1f;
+    [SerializeField] private float followDistance = 0.5f;
+    [SerializeField] private float recordSpacing = 0.05f;
 
     [Header("애니메이션")]
     [SerializeField] private Animator anim;
@@ -81,50 +80,35 @@ public class PlayerFollower : MonoBehaviour
         }
     }
 
-    private void FollowPlayerPath()
+private void FollowPlayerPath()
+{
+    int targetIndex = Mathf.RoundToInt(
+        followDistance / Mathf.Max(recordSpacing, 0.01f)
+    );
+
+    if (positionHistory.Count <= targetIndex)
     {
-        int targetIndex = Mathf.RoundToInt(
-            followDistance / Mathf.Max(recordSpacing, 0.01f)
-        );
-
-        if (positionHistory.Count <= targetIndex)
-        {
-            SetMovingAnimation(false);
-            return;
-        }
-
-        Vector3 targetPosition =
-            positionHistory[targetIndex];
-
-        Vector3 difference =
-            targetPosition - transform.position;
-
-        // 목표 위치에 도착한 경우
-        if (difference.sqrMagnitude <= 0.0001f)
-        {
-            transform.position = targetPosition;
-
-            SetMovingAnimation(false);
-            return;
-        }
-
-        Vector3 previousPosition =
-            transform.position;
-
-        Vector3 nextPosition =
-            Vector3.MoveTowards(
-                previousPosition,
-                targetPosition,
-                moveSpeed * Time.fixedDeltaTime
-            );
-
-        transform.position = nextPosition;
-
-        Vector3 moveDirection =
-            nextPosition - previousPosition;
-
-        UpdateDirectionAnimation(moveDirection);
+        SetMovingAnimation(false);
+        return;
     }
+
+    Vector3 targetPosition = positionHistory[targetIndex];
+
+    Vector3 moveDirection = targetPosition - transform.position;
+
+    // 이동하지 않는 경우
+    if (moveDirection.sqrMagnitude <= 0.000001f)
+    {
+        SetMovingAnimation(false);
+        return;
+    }
+
+    // 이동 속도 제한 없이 기록된 위치로 즉시 이동
+    transform.position = targetPosition;
+
+    // 이동 방향에 맞춰 애니메이션 변경
+    UpdateDirectionAnimation(moveDirection);
+}
 
     private void UpdateDirectionAnimation(Vector3 moveDirection)
     {
